@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#004d2b"/>
+  <circle cx="32" cy="32" r="25" fill="none" stroke="#c8a951" stroke-width="2"/>
+  <path d="M32 9v5M32 50v5M9 32h5M50 32h5" stroke="#e5d38c" stroke-linecap="round" stroke-width="2"/>
+  <text x="32" y="41" fill="#fff" font-family="Georgia,serif" font-size="25" font-weight="700" text-anchor="middle" direction="rtl">عز</text>
+</svg>
