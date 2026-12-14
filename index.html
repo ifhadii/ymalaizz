@@ -228,5 +228,40 @@
       <div class="footer-center">بالعلم نبني، وبالولاء ننتمي، وبالعز نفخر.</div>
       <div class="footer-note">هوية مدرسية خاصة بالحملة<br>وليست شعارًا حكوميًا رسميًا</div>
     </footer>
+
+    <dialog class="photo-lightbox" id="photo-lightbox" aria-label="معاينة الصورة">
+      <img id="photo-lightbox-image" src="" alt="معاينة صورة من أرشيف حملة يا مال العز">
+    </dialog>
+
+    <script>
+      const photoLightbox = document.getElementById("photo-lightbox");
+      const photoLightboxImage = document.getElementById("photo-lightbox-image");
+
+      document.querySelectorAll(".photo-card").forEach((photoCard) => {
+        photoCard.addEventListener("click", (event) => {
+          event.preventDefault();
+          photoLightboxImage.src = photoCard.href;
+          photoLightboxImage.alt = photoCard.querySelector("img").alt;
+          photoLightbox.showModal();
+        });
+      });
+
+      photoLightbox.addEventListener("click", (event) => {
+        const imageBounds = photoLightboxImage.getBoundingClientRect();
+        const clickedOutsideImage =
+          event.clientX < imageBounds.left ||
+          event.clientX > imageBounds.right ||
+          event.clientY < imageBounds.top ||
+          event.clientY > imageBounds.bottom;
+
+        if (clickedOutsideImage) {
+          photoLightbox.close();
+        }
+      });
+
+      photoLightbox.addEventListener("close", () => {
+        photoLightboxImage.src = "";
+      });
+    </script>
   </body>
 </html>
